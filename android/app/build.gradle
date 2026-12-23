@@ -1,0 +1,73 @@
+/*
+ * EduFlow for Android: a Trusted Web Activity (TWA).
+ *
+ * The app is the website https://eduflow.nexvoratechnologies.co.in, opened full screen by Chrome with no
+ * address bar. Every change deployed to the website shows up in the app at
+ * once; a new Play Store upload is only needed to change what is in THIS
+ * folder (the name, icon, colours, start address, version).
+ *
+ * The site proves the app is its own through
+ * https://eduflow.nexvoratechnologies.co.in/.well-known/assetlinks.json, which must list the SHA-256 of
+ * every key that signs the app (the upload key AND Google Play's app-signing
+ * key). Without a match Chrome still opens the app, but with an address bar.
+ *
+ * SIGNING: the upload key lives OUTSIDE the repository, in
+ * G:/1.AI-project/eduflow-android-signing/ (keystore + keystore.properties). Never commit it.
+ * Made with G:/1.AI-project/play-store-kit/make_twa.py.
+ */
+plugins {
+    id 'com.android.application'
+}
+
+def keystorePropsFile = file(System.getenv('EDUFLOW_KEYSTORE_PROPERTIES')
+        ?: 'G:/1.AI-project/eduflow-android-signing/keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+def twaHost = 'eduflow.nexvoratechnologies.co.in'
+
+android {
+    namespace 'in.co.nexvoratechnologies.eduflow'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'in.co.nexvoratechnologies.eduflow'
+        minSdk 23
+        targetSdk 36
+        // Raise versionCode by one for EVERY Play Store upload.
+        versionCode 1
+        versionName '1.0.0'
+        manifestPlaceholders = [hostName: twaHost]
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropsFile.exists()) {
+                storeFile file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keystorePropsFile.exists() ? signingConfigs.release : null
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Google's own TWA launcher: opens the site in Chrome full screen, falls
+    // back to a WebView on phones without a TWA-capable browser.
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}

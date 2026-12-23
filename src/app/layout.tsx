@@ -4,6 +4,7 @@ import Script from "next/script";
 import { Toaster } from "sonner";
 import { Providers } from "./providers";
 import { clientEnv } from "@/lib/env";
+import { PLAY_APP_SCRIPT } from "@/lib/play-app";
 import "./globals.css";
 
 const sans = Inter({
@@ -37,6 +38,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Marks the Google Play app before first paint — see lib/play-app.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: PLAY_APP_SCRIPT }} />
+      </head>
       <body className={`${sans.variable} font-sans antialiased`} suppressHydrationWarning>
         <Providers>{children}</Providers>
         <Toaster richColors position="top-right" />

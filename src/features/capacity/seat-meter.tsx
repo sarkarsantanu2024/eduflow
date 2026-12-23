@@ -94,7 +94,7 @@ export function SeatActions({ panel, compact = false }: { panel: CapacityPanel; 
   // say so — it's the honest answer and it protects revenue.
   if (offer.recommendedPlan) {
     return (
-      <div className="mt-3">
+      <div className="mt-3" data-pay-ui>
         <p className="text-sm">{offer.reason}</p>
         <Link
           href="/billing"
@@ -116,7 +116,7 @@ export function SeatActions({ panel, compact = false }: { panel: CapacityPanel; 
   }
 
   return (
-    <div className="mt-3">
+    <div className="mt-3" data-pay-ui>
       {!compact && <p className="text-sm font-semibold">Need more capacity?</p>}
       <div className="mt-2 flex flex-wrap gap-2">
         {offer.packs.filter((p) => !p.upgradeIsBetter).map((p) => (

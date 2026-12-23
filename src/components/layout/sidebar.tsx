@@ -76,6 +76,8 @@ export function Sidebar({
               href={item.href}
               onClick={onNavigate}
               title={collapsed ? label : undefined}
+              // Billing is hidden inside the Google Play app (lib/play-app.ts).
+              data-pay-ui={item.feature === "billing" ? "" : undefined}
               className={cn(
                 "flex items-center gap-3 rounded-xl py-2.5 text-sm font-semibold transition-colors",
                 collapsed ? "justify-center px-2" : "px-3",

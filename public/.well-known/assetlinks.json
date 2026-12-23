@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.co.nexvoratechnologies.eduflow",
+      "sha256_cert_fingerprints": [
+        "A5:E9:2F:3D:94:AC:22:AA:EC:4F:6A:C0:7B:5F:4F:36:C0:85:51:D5:B1:3B:29:25:D1:AA:25:CB:C5:F2:FB:92"
+      ]
+    }
+  }
+]

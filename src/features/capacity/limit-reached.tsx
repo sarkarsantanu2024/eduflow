@@ -40,7 +40,7 @@ export function LimitReached({ panel }: { panel: CapacityPanel }) {
               off — only new admissions are waiting for capacity.
             </p>
 
-            <p className="mt-4 text-sm font-semibold">Choose one:</p>
+            <p className="mt-4 text-sm font-semibold" data-pay-ui>Choose one:</p>
             <SeatActions panel={panel} compact />
 
             <p className="mt-4 text-sm">

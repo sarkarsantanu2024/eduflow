@@ -59,7 +59,18 @@ export default async function BillingPage() {
 
 
   return (
-    <div className="space-y-6">
+    <>
+    {/* Inside the Google Play app no plan, price or way to pay is shown
+        (Play Payments policy, lib/play-app.ts). */}
+    <div data-play-only className="space-y-6">
+      <PageHeader title="Your plan" description="Your centre's current plan and student capacity." />
+      <Card>
+        <CardContent className="p-6 text-sm text-muted-foreground">
+          Plan details are not available in the app. Your students and data are safe, whatever your plan.
+        </CardContent>
+      </Card>
+    </div>
+    <div className="space-y-6" data-pay-ui>
       <PageHeader
         title="Billing & Plans"
         description="Simple, transparent pricing for institutes of every size."
@@ -217,5 +228,6 @@ export default async function BillingPage() {
         Prices exclude 18% GST. Pay monthly, or yearly and save {ANNUAL_DISCOUNT_PERCENT}%. Cancel anytime.
       </p>
     </div>
+    </>
   );
 }

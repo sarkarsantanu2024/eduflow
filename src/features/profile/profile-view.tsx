@@ -29,6 +29,7 @@ import { saveProfile as persistProfile } from "@/features/data/actions";
 import { uploadImageFile } from "@/features/uploads/upload-client";
 import { cropToQrCode } from "@/features/uploads/qr-crop";
 import { ChangePasswordCard } from "@/features/auth/change-password-card";
+import { DeleteAccountCard } from "@/features/account/delete-account-card";
 
 const selectClass =
   "h-10 w-full rounded-lg border border-input bg-card px-3 text-sm shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/30";
@@ -493,6 +494,9 @@ export function ProfileView() {
 
       {/* Account security */}
       <ChangePasswordCard />
+
+      {/* Delete the centre and its account — required by Google Play. */}
+      <DeleteAccountCard role="institute_admin" />
 
       {/* Sticky save bar — stays visible while scrolling the long form */}
       <div className="sticky bottom-0 z-10 -mx-4 flex justify-end border-t bg-background/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">

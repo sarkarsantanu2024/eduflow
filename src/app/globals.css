@@ -99,3 +99,10 @@
   .print-area { position: absolute; left: 0; top: 0; width: 100%; padding: 0; }
   .no-print { display: none !important; }
 }
+
+/* THE GOOGLE PLAY APP (lib/play-app.ts). Inside it nothing to do with paying
+   EduFlow (plans, seat packs, upgrades) is shown — Play's Payments policy.
+   `data-pay-ui` hides in the app; `data-play-only` shows only in the app. */
+[data-play-only] { display: none !important; }
+html[data-play-app] [data-play-only] { display: block !important; }
+html[data-play-app] [data-pay-ui] { display: none !important; }

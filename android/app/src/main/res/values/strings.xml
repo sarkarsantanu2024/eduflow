@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">EduFlow</string>
+    <!-- ?src=play tells the site it is inside the Play app, where no way to
+         pay for the service may be shown (Google Play Payments policy). -->
+    <string name="launchUrl">https://eduflow.nexvoratechnologies.co.in/login?src=play</string>
+    <string name="providerAuthority">in.co.nexvoratechnologies.eduflow.fileprovider</string>
+    <string name="assetStatements" translatable="false">
+        [{ \"relation\": [\"delegate_permission/common.handle_all_urls\"],
+           \"target\": { \"namespace\": \"web\", \"site\": \"https://eduflow.nexvoratechnologies.co.in\" } }]
+    </string>
+</resources>
