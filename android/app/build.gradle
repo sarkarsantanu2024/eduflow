@@ -12,7 +12,7 @@
  * key). Without a match Chrome still opens the app, but with an address bar.
  *
  * SIGNING: the upload key lives OUTSIDE the repository, in
- * G:/1.AI-project/eduflow-android-signing/ (keystore + keystore.properties). Never commit it.
+ * G:/1.AI-project/APP-Signing-Details/eduflow-android-signing/ (keystore + keystore.properties). Never commit it.
  * Made with G:/1.AI-project/play-store-kit/make_twa.py.
  */
 plugins {
@@ -20,7 +20,7 @@ plugins {
 }
 
 def keystorePropsFile = file(System.getenv('EDUFLOW_KEYSTORE_PROPERTIES')
-        ?: 'G:/1.AI-project/eduflow-android-signing/keystore.properties')
+        ?: 'G:/1.AI-project/APP-Signing-Details/eduflow-android-signing/keystore.properties')
 def keystoreProps = new Properties()
 if (keystorePropsFile.exists()) {
     keystorePropsFile.withInputStream { keystoreProps.load(it) }

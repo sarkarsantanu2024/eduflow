@@ -5,7 +5,7 @@ https://eduflow.nexvoratechnologies.co.in in a Trusted Web Activity (`android/`)
 
 - **Package name:** `in.co.nexvoratechnologies.eduflow`
 - **The file to upload:** `android/app/build/outputs/bundle/release/app-release.aab`
-- **Upload key:** `G:/1.AI-project/eduflow-android-signing/` (back it up; never in git)
+- **Upload key:** `G:/1.AI-project/APP-Signing-Details/eduflow-android-signing/` (back it up; never in git)
 - **Upload key SHA-256** (already in `/.well-known/assetlinks.json`):
   `A5:E9:2F:3D:94:AC:22:AA:EC:4F:6A:C0:7B:5F:4F:36:C0:85:51:D5:B1:3B:29:25:D1:AA:25:CB:C5:F2:FB:92`
 - After the first upload, copy Play's **App signing key** SHA-256 (Setup → App
